@@ -1,0 +1,35 @@
+local mainMod = "SUPER"
+local terminal = "kitty"
+local menu = "fuzzel"
+
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+
+hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
+
+hl.bind(mainMod .. " + LEFT", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + RIGHT", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + UP", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + DOWN", hl.dsp.focus({ direction = "down" }))
+
+hl.bind(mainMod .. " + SHIFT + LEFT",
+    hl.dsp.window.resize({ x = -40, y = 0, relative = true }))
+hl.bind(mainMod .. " + SHIFT + RIGHT",
+    hl.dsp.window.resize({ x = 40, y = 0, relative = true }))
+hl.bind(mainMod .. " + SHIFT + UP",
+    hl.dsp.window.resize({ x = 0, y = -40, relative = true }))
+hl.bind(mainMod .. " + SHIFT + DOWN",
+    hl.dsp.window.resize({ x = 0, y = 40, relative = true }))
+
+for i = 1, 9 do
+    hl.bind(mainMod .. " + " .. i,
+        hl.dsp.focus({ workspace = i }))
+
+    hl.bind(mainMod .. " + SHIFT + " .. i,
+        hl.dsp.window.move({ workspace = i }))
+end
+
+hl.bind(mainMod .. " + M", hl.dsp.exit())

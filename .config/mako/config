@@ -1,0 +1,22 @@
+
+anchor=top-right
+width=360
+height=120
+margin=16
+padding=14
+border-size=3
+border-radius=20
+
+background-color=#ffffff
+text-color=#171717
+border-color=#000000
+progress-color=over #555555
+
+font=Noto Sans 11
+markup=1
+format=<b>%s</b>\n%b
+max-visible=5
+
+default-timeout=5000
+ignore-timeout=0
+layer=overlay

@@ -1,0 +1,6 @@
+require("monitors")
+require("settings")
+require("keybinds")
+require("appearance")
+require("window-rules")
+require("autostart")

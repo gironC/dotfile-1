@@ -1,0 +1,7 @@
+hl.on("hyprland.start", function()
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("hyprpolkitagent")
+  hl.exec_cmd("mako --config ~/.config/mako/config")
+  hl.exec_cmd("wl-paste --type text --watch cliphist store")
+  hl.exec_cmd("hyprpaper")
+end)
