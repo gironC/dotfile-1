@@ -1,6 +1,7 @@
 hl.window_rule({
   match = {
-    float = true,
+    class = "waypaper"
   },
+  float = true,
   center = true,
 })
