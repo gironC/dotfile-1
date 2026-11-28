@@ -35,4 +35,9 @@ mkdir -p "$HOME/.config"
 cp -a "$SCRIPT_DIR/.config/." "$HOME/.config/"
 
 echo
+echo "==> Copiando wallpapers a $HOME/Pictures/wallpapers"
+mkdir -p "$HOME/Pictures/wallpapers"
+cp -a "$SCRIPT_DIR/wallpapers/." "$HOME/Pictures/wallpapers/"
+
+echo
 echo "Instalación completa."
