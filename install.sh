@@ -30,4 +30,9 @@ for script in "${INSTALL_SCRIPTS[@]}"; do
 done
 
 echo
+echo "==> Copiando configuración a $HOME/.config"
+mkdir -p "$HOME/.config"
+cp -a "$SCRIPT_DIR/.config/." "$HOME/.config/"
+
+echo
 echo "Instalación completa."
