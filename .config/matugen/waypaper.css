@@ -1,0 +1,15 @@
+window {
+  background-color: #140e1e;
+}
+
+button {
+  background-image: none;
+  background-color: #140e1e;
+  border: 1px solid {{colors.primary.default.hex}};
+  border-radius: 10px;
+  margin: 4px;
+}
+
+button:hover {
+  box-shadow: 2px 2px 0px {{colors.on_primary_fixed.default.hex}};
+}

@@ -1,0 +1,17 @@
+[config]
+
+[templates.kitty]
+input path = '~/.config/matugen/kitty.conf'
+output path = '~/.config/kitty/colors.conf'
+
+[templates.hyprland]
+input path = '~/.config/matugen/hyprland.lua'
+output path = '~/.config/hypr/colors.lua'
+
+[templates.waypaper]
+input path = '~/.config/matugen/waypaper.css'
+output path = '~/.config/waypaper/style.css'
+
+[templates.fuzzel]
+input path = '~/.config/matugen/fuzzel.ini'
+output path = '~/.config/fuzzel/colors.ini'

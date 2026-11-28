@@ -2,9 +2,9 @@ local colors = require("colors")
 
 hl.config({
   general = {
-    gaps_in = 12,
-    gaps_out = 24,
-    border_size = 2,
+    gaps_in = 16,
+    gaps_out = 32,
+    border_size = 0,
     resize_on_border = false,
     allow_tearing = false,
     layout = "dwindle",
@@ -14,21 +14,22 @@ hl.config({
     }
   },
   decoration = {
-    rounding = 0,
-    rounding_power = 0,
+    rounding = 16,
+    rounding_power = 2,
     active_opacity = 1.0,
-    inactive_opacity = 0.8,
+    inactive_opacity = 1.0,
     shadow = {
       enabled = true,
-      range = 0,
-      render_power = 1,
+      range = 4,
+      render_power = 0,
       color = colors.color_shadow,
-      sharp = true,
-      offset = { 8, 8 }
+      color_inactive = colors.color_shadow_inactive,
+      offset = { 0, 0 },
+      sharp = false
     },
     blur = {
       enabled = true,
-      size = 8,
+      size = 4,
       passes = 4,
       vibrancy = 0.1696
     }

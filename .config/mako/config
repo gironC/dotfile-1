@@ -2,10 +2,10 @@
 anchor=top-right
 width=360
 height=120
-margin=16
-padding=14
-border-size=3
-border-radius=20
+margin=12
+padding=12
+border-size=2
+border-radius=0
 
 background-color=#ffffff
 text-color=#171717

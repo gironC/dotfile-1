@@ -1,6 +1,6 @@
 hl.window_rule({
-    match = {
-        float = true,
-    },
-    center = true,
+  match = {
+    float = true,
+  },
+  center = true,
 })
