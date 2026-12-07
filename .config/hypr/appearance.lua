@@ -21,7 +21,7 @@ hl.config({
     shadow = {
       enabled = true,
       range = 4,
-      render_power = 0,
+      render_power = 1,
       color = colors.color_shadow,
       color_inactive = colors.color_shadow_inactive,
       offset = { 0, 0 },
