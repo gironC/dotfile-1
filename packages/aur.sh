@@ -20,12 +20,12 @@ echo "yay está instalado."
 
 # Instalar los paquetes declarados en aur.txt.
 if [[ -f "$AUR_LIST" ]]; then
-    while IFS= read -r package || [[ -n "$package" ]]; do
+    while IFS= read -r package <&3 || [[ -n "$package" ]]; do
         [[ -z "$package" || "$package" == \#* ]] && continue
 
         echo "Instalando paquete AUR: $package"
         yay -S "$package"
-    done < "$AUR_LIST"
+    done 3< "$AUR_LIST"
 else
     echo "No existe aur.txt; no hay paquetes AUR adicionales."
 fi
