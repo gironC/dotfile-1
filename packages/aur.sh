@@ -24,7 +24,7 @@ if [[ -f "$AUR_LIST" ]]; then
         [[ -z "$package" || "$package" == \#* ]] && continue
 
         echo "Instalando paquete AUR: $package"
-        yay -S --needed "$package"
+        yay -S "$package"
     done < "$AUR_LIST"
 else
     echo "No existe aur.txt; no hay paquetes AUR adicionales."
