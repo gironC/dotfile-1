@@ -1,4 +1,3 @@
 mpvpaper
-waypaper
 zen-browser-bin
 visual-studio-code-bin
