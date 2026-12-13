@@ -4,26 +4,33 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.Effects
 import Qt.labs.folderlistmodel
 
-PopupWindow {
+Item {
   id: compWallpaper
-  required property var panel
-  required property bool expanded
-  required property int centerSize
+
   required property string currentModule
+  required property var modules
 
   property string activeWorkspace: "1"
   property int currentInterval: 1000
   property bool showImgs: false
 
+  implicitWidth: 80
+  implicitHeight: 40
+  anchors.horizontalCenter: parent.horizontalCenter
   visible: currentModule == "wallpapers"
-  anchor.window: panel
-  anchor.rect.x: panel.width / 2
-  anchor.rect.y: 0
-  width: panel.width
-  height: 240
-  color: "transparent"
+
+  onVisibleChanged: {
+    if (visible) {
+      implicitWidth = modules.find(x => x.name == "wallpapers").x
+      implicitHeight = modules.find(x => x.name == "wallpapers").y
+    } else {
+      implicitWidth = 80
+      implicitHeight = 40
+    }
+  }
 
   FileView {
     id: lastWallpaper
@@ -60,30 +67,40 @@ PopupWindow {
     running: true
   }
 
-  Timer {
-    id: closing
-    interval: 100
-    repeat: false
-    onTriggered: () => {
-      root.currentModule = ""
+  Behavior on implicitWidth {
+    NumberAnimation {
+      duration: 250
+      easing.type: Easing.InOutCubic
     }
+  }
+
+  Behavior on implicitHeight {
+    NumberAnimation {
+      duration: 250
+      easing.type: Easing.InOutCubic
+    }
+  }
+
+  RectangularShadow {
+    anchors.horizontalCenter: parent.horizontalCenter
+    implicitWidth: parent.width - 8
+    implicitHeight: parent.height - 8
+    anchors.topMargin: 4
+    z: 1
+    radius: 16
+    color: "#ffffff"
+    blur: 8
+    spread: 0
   }
 
   Rectangle {
     anchors.horizontalCenter: parent.horizontalCenter
-    width: expanded ? centerSize : 80
-    height: expanded ? parent.height : 32
+    implicitWidth: parent.width - 8
+    implicitHeight: parent.height - 8
+    anchors.topMargin: 4
+    z: 1
     radius: 16
     color: "#140e1e"
-    
-    // quitar al terminar
-    MouseArea {
-      anchors.fill: parent
-      onClicked: () => {
-        root.expanded = false
-        closing.restart()
-      }
-    }
 
     FolderListModel {
       id: imgs
@@ -94,37 +111,27 @@ PopupWindow {
       caseSensitive: false
     }
 
-    Behavior on width {
-      NumberAnimation {
-        duration: 100
-        easing.type: Easing.InOutCubic
-      }
-    }
-
-    Behavior on height {
-      NumberAnimation {
-        duration: 100
-        easing.type: Easing.InOutCubic
-      }
-    }
-
     ScrollView {
       anchors.fill: parent
+      anchors.margins: 16
       RowLayout {
         anchors.fill: parent
-        anchors.margins: 16
         spacing: 16
         Repeater {
           model: imgs
           delegate: Image {
+            property int h: filePath == lastWallpaper.text() ? 40 : 120
             Layout.preferredWidth: 120
-            Layout.preferredHeight: 208
+            Layout.preferredHeight: modules.find(x => x.name == "wallpapers").y - h
+            Layout.alignment: Qt.AlignVCenter
             source: fileUrl
             fillMode: Image.PreserveAspectCrop
 
             MouseArea {
               anchors.fill: parent
               onClicked: () => {
+                console.log(filePath)
+                console.log(lastWallpaper.text())
                 setWp.running = false
                 setMatugen.running = false
                 lastWallpaper.setText(filePath)
@@ -132,8 +139,7 @@ PopupWindow {
                 setMatugen.command = ["matugen", "image", filePath, "--mode", "dark", "--source-color-index", "0"]
                 setWp.running = true
                 setMatugen.running = true
-                root.expanded = false
-                closing.restart()
+                root.currentModule = ""
               }
             }
           }

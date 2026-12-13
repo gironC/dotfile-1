@@ -3,23 +3,25 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 
+// componente principal, instancia el resto
+
 ShellRoot {
   id: root
-  
-  property bool expanded: false
-  property int centerSize: 300
-  property int clockState: 0
+
   property string currentModule: ""
+  property var modules: [
+    { name: "workspaces", x: 160, y: 40 },
+    { name: "wallpapers", x: 780, y: 480 }
+  ]
+  
+  property int clockState: 0
 
   GlobalShortcut {
     name: "wallpaper"
     onPressed: {
       if (currentModule == "wallpapers") {
-        expanded = false
         currentModule = ""
       } else {
-        centerSize = 480
-        expanded = true
         currentModule = "wallpapers"
       }
     }
@@ -31,36 +33,28 @@ ShellRoot {
     anchors.left: true
     anchors.right: true
     anchors.top: true
-    implicitHeight: 40
+    implicitHeight: 60
     color: "transparent"
 
     RowLayout {
       anchors.centerIn: parent
-      spacing: 8
+      spacing: 16
 
-      Volume {}
+      IslandLeft {}
 
-      Main {
-        expanded: root.expanded
-        centerSize: root.centerSize
+      IslandCenter {
         currentModule: root.currentModule
+        modules: root.modules
       }
 
-      Notif {}
+      IslandRight {}
     }
 
-    Workspaces {
-      panel: panel
-      expanded: root.expanded
-      centerSize: root.centerSize
-      currentModule: root.currentModule
-    }
+  }
 
-    Wallpaper {
-      panel: panel
-      expanded: root.expanded
-      centerSize: root.centerSize
-      currentModule: root.currentModule
-    }
+  Container {
+    panel: panel
+    currentModule: root.currentModule
+    modules: root.modules
   }
 }
