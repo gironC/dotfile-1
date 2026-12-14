@@ -1,11 +1,11 @@
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
 import Qt.labs.folderlistmodel
+
+// 640 x 360
 
 Item {
   id: compWallpaper
@@ -13,20 +13,26 @@ Item {
   required property string currentModule
   required property var modules
 
-  property string activeWorkspace: "1"
-  property int currentInterval: 1000
-  property bool showImgs: false
+  property int ant: 0
+  property int sig: 0
 
   anchors.fill: parent
   visible: currentModule == "wallpapers"
 
+  function getFilePos() {
+    for (let a = 0; a < listImgs.count; a++) {
+      if(listImgs.get(a, "filePath") == lastWallpaper.text()) {
+        return a
+      }
+    }
+  }
+
   FileView {
     id: lastWallpaper
     path: Quickshell.stateDir + "/wallpaper.txt"
-    blockLoading: true
+    watchChanges: true
 
     onLoaded: () => {
-      console.log("texto: " + text())
       if (text().trim() == "") {
         console.log("no hay un wallpaper definido")
         lastWallpaper.setText(Quickshell.env("HOME") + "/Pictures/wallpapers/anime-coffee-girl.jpg")
@@ -40,6 +46,9 @@ Item {
       setWp.running = false
       setWp.command = ["swaybg","-i", Quickshell.env("HOME") + "/Pictures/wallpapers/anime-coffee-girl.jpg", "-m", "fill"]
       setWp.running = true
+    }
+    onFileChanged: {
+      this.reload()
     }
   }
 
@@ -56,49 +65,91 @@ Item {
   }
 
   FolderListModel {
-    id: imgs
+    id: listImgs
+    sortField: FolderListModel.Name
     folder: "file://" + Quickshell.env("HOME") + "/Pictures/wallpapers"
     nameFilters: ["*.png","*.jpg","*.jpeg","*.webp"]
     showDirs: false
     showFiles: true
     caseSensitive: false
+
+    onStatusChanged: {
+      if (status == FolderListModel.Ready) {
+        console.log("redi")
+      }
+    }
   }
 
-  ScrollView {
-    anchors.fill: parent
-    anchors.margins: 16
-    Row {
+  Rectangle {
+    x: 20
+    anchors.verticalCenter: parent.verticalCenter
+    width: 160
+    height: 90
+    color: "#ffffff"
+    radius: 16
 
-    }
-    RowLayout {
+    Image {
       anchors.fill: parent
-      spacing: 16
-      Repeater {
-        model: imgs
-        delegate: Image {
-          property int h: filePath == lastWallpaper.text() ? 40 : 120
-          Layout.preferredWidth: 120
-          Layout.preferredHeight: parent.height - h
-          Layout.alignment: Qt.AlignVCenter
-          source: fileUrl
-          fillMode: Image.PreserveAspectCrop
+      fillMode: Image.PreserveAspectCrop
+      source: listImgs.get(getFilePos() > 0 ? getFilePos() - 1 : listImgs.count - 1, "filePath") || ""
+    }
 
-          MouseArea {
-            anchors.fill: parent
-            onClicked: () => {
-              console.log(filePath)
-              console.log(lastWallpaper.text())
-              setWp.running = false
-              setMatugen.running = false
-              lastWallpaper.setText(filePath)
-              setWp.command = ["swaybg","-i", filePath, "-m", "fill"]
-              setMatugen.command = ["matugen", "image", filePath, "--mode", "dark", "--source-color-index", "0"]
-              setWp.running = true
-              setMatugen.running = true
-              root.currentModule = ""
-            }
-          }
-        }
+    MouseArea {
+      anchors.fill: parent
+      onClicked: {
+        let pos = getFilePos()
+        pos--;
+        if (pos < 0) pos = listImgs.count - 1
+        let select = listImgs.get(pos, "filePath")
+        setWp.running = false
+        setMatugen.running = false
+        setWp.command = ["swaybg","-i", select, "-m", "fill"]
+        setMatugen.command = ["matugen", "image", select, "--mode", "dark", "--source-color-index", "0"]
+        setWp.running = true
+        setMatugen.running = true
+        lastWallpaper.setText(select)
+        //root.currentModule = ""
+      }
+    }
+  }
+
+  Image {
+    z: 2
+    anchors.centerIn: parent
+    width: 640
+    height: 360
+    source: lastWallpaper.text()
+  }
+
+  Rectangle {
+    x: parent.width - 180
+    anchors.verticalCenter: parent.verticalCenter
+    width: 160
+    height: 90
+    color: "#ffffff"
+    radius: 16
+
+    Image {
+      anchors.fill: parent
+      fillMode: Image.PreserveAspectCrop
+      source: listImgs.get(getFilePos() < listImgs.count - 1 ? getFilePos() + 1 : 0, "filePath") || ""
+    }
+
+    MouseArea {
+      anchors.fill: parent
+      onClicked: {
+        let pos = getFilePos()
+        pos++;
+        if (pos >= listImgs.count) pos = 0
+        let select = listImgs.get(pos, "filePath")
+        setWp.running = false
+        setMatugen.running = false
+        setWp.command = ["swaybg","-i", select, "-m", "fill"]
+        setMatugen.command = ["matugen", "image", select, "--mode", "dark", "--source-color-index", "0"]
+        setWp.running = true
+        setMatugen.running = true
+        lastWallpaper.setText(select)
+        //root.currentModule = ""
       }
     }
   }

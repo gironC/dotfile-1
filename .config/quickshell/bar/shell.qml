@@ -11,8 +11,8 @@ ShellRoot {
   property string currentModule: "base"
   property var modules: [
     { name: "base", x: 160, y: 32 },
-    { name: "workspaces", x: 200, y: 32 },
-    { name: "wallpapers", x: 800, y: 400 }
+    { name: "workspaces", x: 240, y: 32 },
+    { name: "wallpapers", x: 1040, y: 400 }
   ]
   
   property int clockState: 0
@@ -21,7 +21,7 @@ ShellRoot {
     name: "wallpaper"
     onPressed: {
       if (currentModule == "wallpapers") {
-        currentModule = ""
+        currentModule = "base"
       } else {
         currentModule = "wallpapers"
       }

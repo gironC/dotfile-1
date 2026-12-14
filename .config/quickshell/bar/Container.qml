@@ -92,9 +92,9 @@ PopupWindow {
       modules: root.modules
     }
 
-    /*Wallpaper {
+    Wallpaper {
       currentModule: root.currentModule
       modules: root.modules
-    }*/
+    }
   }
 }
