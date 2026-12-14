@@ -5,16 +5,12 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 Item {
-  id: workspaces
-
   required property string currentModule
   required property var modules
 
   property string activeWorkspace: "1"
 
-  implicitWidth: 80
-  implicitHeight: 40
-  anchors.horizontalCenter: parent.horizontalCenter
+  anchors.fill: parent
   visible: currentModule == "workspaces"
 
   Timer {
@@ -23,8 +19,7 @@ Item {
     repeat: false
     onTriggered: () => {
       if (currentModule == "workspaces") {
-        workspaces.implicitWidth = 80
-        root.currentModule = ""
+        root.currentModule = "base"
       }
     }
   }
@@ -37,42 +32,14 @@ Item {
         const args = e.parse(2)
         activeWorkspace = args[1]
         root.currentModule = "workspaces"
-        implicitWidth = modules.find(x => x.name == "workspaces").x
         showing.restart()
       }
     }
   }
 
-  Behavior on implicitWidth {
-    NumberAnimation {
-      duration: 250
-      easing.type: Easing.InOutCubic
-    }
-  }
-
-  RectangularShadow {
+  Text {
     anchors.centerIn: parent
-    implicitWidth: parent.width
-    implicitHeight: parent.height - 8
-    z: 1
-    radius: 16
-    color: "#ffffff"
-    blur: 8
-    spread: 0
-  }
-
-  Rectangle {
-    anchors.centerIn: parent
-    implicitWidth: parent.width
-    implicitHeight: parent.height - 8
-    z: 2
-    radius: 16
-    color: "#140e1e"
-
-    Text {
-      anchors.centerIn: parent
-      text: currentModule == "workspaces" ? "Workspace " + activeWorkspace : ""
-      color: "white"
-    }
+    text: "Workspace " + activeWorkspace
+    color: "white"
   }
 }

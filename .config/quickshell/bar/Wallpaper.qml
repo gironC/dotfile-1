@@ -17,20 +17,8 @@ Item {
   property int currentInterval: 1000
   property bool showImgs: false
 
-  implicitWidth: 80
-  implicitHeight: 40
-  anchors.horizontalCenter: parent.horizontalCenter
+  anchors.fill: parent
   visible: currentModule == "wallpapers"
-
-  onVisibleChanged: {
-    if (visible) {
-      implicitWidth = modules.find(x => x.name == "wallpapers").x
-      implicitHeight = modules.find(x => x.name == "wallpapers").y
-    } else {
-      implicitWidth = 80
-      implicitHeight = 40
-    }
-  }
 
   FileView {
     id: lastWallpaper
@@ -67,80 +55,47 @@ Item {
     running: true
   }
 
-  Behavior on implicitWidth {
-    NumberAnimation {
-      duration: 250
-      easing.type: Easing.InOutCubic
-    }
+  FolderListModel {
+    id: imgs
+    folder: "file://" + Quickshell.env("HOME") + "/Pictures/wallpapers"
+    nameFilters: ["*.png","*.jpg","*.jpeg","*.webp"]
+    showDirs: false
+    showFiles: true
+    caseSensitive: false
   }
 
-  Behavior on implicitHeight {
-    NumberAnimation {
-      duration: 250
-      easing.type: Easing.InOutCubic
+  ScrollView {
+    anchors.fill: parent
+    anchors.margins: 16
+    Row {
+
     }
-  }
-
-  RectangularShadow {
-    anchors.horizontalCenter: parent.horizontalCenter
-    implicitWidth: parent.width - 8
-    implicitHeight: parent.height - 8
-    anchors.topMargin: 4
-    z: 1
-    radius: 16
-    color: "#ffffff"
-    blur: 8
-    spread: 0
-  }
-
-  Rectangle {
-    anchors.horizontalCenter: parent.horizontalCenter
-    implicitWidth: parent.width - 8
-    implicitHeight: parent.height - 8
-    anchors.topMargin: 4
-    z: 1
-    radius: 16
-    color: "#140e1e"
-
-    FolderListModel {
-      id: imgs
-      folder: "file://" + Quickshell.env("HOME") + "/Pictures/wallpapers"
-      nameFilters: ["*.png","*.jpg","*.jpeg","*.webp"]
-      showDirs: false
-      showFiles: true
-      caseSensitive: false
-    }
-
-    ScrollView {
+    RowLayout {
       anchors.fill: parent
-      anchors.margins: 16
-      RowLayout {
-        anchors.fill: parent
-        spacing: 16
-        Repeater {
-          model: imgs
-          delegate: Image {
-            property int h: filePath == lastWallpaper.text() ? 40 : 120
-            Layout.preferredWidth: 120
-            Layout.preferredHeight: modules.find(x => x.name == "wallpapers").y - h
-            Layout.alignment: Qt.AlignVCenter
-            source: fileUrl
-            fillMode: Image.PreserveAspectCrop
+      spacing: 16
+      Repeater {
+        model: imgs
+        delegate: Image {
+          property int h: filePath == lastWallpaper.text() ? 40 : 120
+          Layout.preferredWidth: 120
+          Layout.preferredHeight: parent.height - h
+          Layout.alignment: Qt.AlignVCenter
+          source: fileUrl
+          fillMode: Image.PreserveAspectCrop
 
-            MouseArea {
-              anchors.fill: parent
-              onClicked: () => {
-                console.log(filePath)
-                console.log(lastWallpaper.text())
-                setWp.running = false
-                setMatugen.running = false
-                lastWallpaper.setText(filePath)
-                setWp.command = ["swaybg","-i", filePath, "-m", "fill"]
-                setMatugen.command = ["matugen", "image", filePath, "--mode", "dark", "--source-color-index", "0"]
-                setWp.running = true
-                setMatugen.running = true
-                root.currentModule = ""
-              }
+          MouseArea {
+            anchors.fill: parent
+            onClicked: () => {
+              console.log(filePath)
+              console.log(lastWallpaper.text())
+              setWp.running = false
+              setMatugen.running = false
+              lastWallpaper.setText(filePath)
+              setWp.command = ["swaybg","-i", filePath, "-m", "fill"]
+              setMatugen.command = ["matugen", "image", filePath, "--mode", "dark", "--source-color-index", "0"]
+              setWp.running = true
+              setMatugen.running = true
+              root.currentModule = ""
             }
           }
         }

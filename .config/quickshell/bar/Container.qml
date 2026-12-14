@@ -1,6 +1,8 @@
 import Quickshell
+import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Effects
+import QtQuick.Layouts
 
 PopupWindow {
   id: container
@@ -8,21 +10,91 @@ PopupWindow {
   required property string currentModule
   required property var modules
 
-  visible: currentModule !== ""
-  implicitWidth: 800
-  implicitHeight: currentModule == "" ? 40 : modules.find(x => x.name == currentModule).y + 8
+  visible: false
+  implicitWidth: 1200
+  implicitHeight: 800
   anchor.window: panel
   anchor.rect.x: (panel.width / 2) - (width / 2)
-  anchor.rect.y: 10
+  anchor.rect.y: 18
   color: "transparent"
 
-  Workspaces {
-    currentModule: root.currentModule
-    modules: root.modules
+  mask: Region {
+    item: body
   }
 
-  Wallpaper {
-    currentModule: root.currentModule
-    modules: root.modules
+  Component.onCompleted: {
+    Qt.callLater(() => {
+      container.visible = true
+    })
+  }
+
+  RectangularShadow {
+    anchors.horizontalCenter: parent.horizontalCenter
+    implicitWidth: modules.find(x => x.name == currentModule).x
+    implicitHeight: modules.find(x => x.name == currentModule).y
+    y: 4
+    z: 1
+    radius: 16
+    color: "white"
+    blur: 8
+    spread: 0
+
+    Behavior on implicitWidth {
+      NumberAnimation {
+        duration: 250
+        easing.type: Easing.InOutCubic
+      }
+    }
+
+    Behavior on implicitHeight {
+      NumberAnimation {
+        duration: 250
+        easing.type: Easing.InOutCubic
+      }
+    }
+  }
+
+  Rectangle {
+    id: body
+
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.topMargin: 4
+    implicitWidth: modules.find(x => x.name == currentModule).x
+    implicitHeight: modules.find(x => x.name == currentModule).y
+    y: 4
+    z: 2
+    radius: 16
+    color: "#140e1e"
+
+    Behavior on implicitWidth {
+      NumberAnimation {
+        duration: 250
+        easing.type: Easing.InOutCubic
+      }
+    }
+
+    Behavior on implicitHeight {
+      NumberAnimation {
+        duration: 250
+        easing.type: Easing.InOutCubic
+      }
+    }
+
+    // LISTADO DE MODULOS
+
+    Base {
+      currentModule: root.currentModule
+      modules: root.modules
+    }
+
+    Workspaces {
+      currentModule: root.currentModule
+      modules: root.modules
+    }
+
+    /*Wallpaper {
+      currentModule: root.currentModule
+      modules: root.modules
+    }*/
   }
 }

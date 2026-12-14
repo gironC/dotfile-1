@@ -8,10 +8,11 @@ import QtQuick.Layouts
 ShellRoot {
   id: root
 
-  property string currentModule: ""
+  property string currentModule: "base"
   property var modules: [
-    { name: "workspaces", x: 160, y: 40 },
-    { name: "wallpapers", x: 780, y: 480 }
+    { name: "base", x: 160, y: 32 },
+    { name: "workspaces", x: 200, y: 32 },
+    { name: "wallpapers", x: 800, y: 400 }
   ]
   
   property int clockState: 0
@@ -33,23 +34,8 @@ ShellRoot {
     anchors.left: true
     anchors.right: true
     anchors.top: true
-    implicitHeight: 60
+    implicitHeight: 48
     color: "transparent"
-
-    RowLayout {
-      anchors.centerIn: parent
-      spacing: 16
-
-      IslandLeft {}
-
-      IslandCenter {
-        currentModule: root.currentModule
-        modules: root.modules
-      }
-
-      IslandRight {}
-    }
-
   }
 
   Container {
