@@ -7,7 +7,6 @@ PACKAGES=(
   sddm
   base-devel
   git
-  fuzzel
 
   networkmanager
   bluez

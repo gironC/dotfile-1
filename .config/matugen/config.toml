@@ -11,7 +11,3 @@ output_path = '~/.config/hypr/colors.lua'
 [templates.waypaper]
 input_path = '~/.config/matugen/waypaper.css'
 output_path = '~/.config/waypaper/style.css'
-
-[templates.fuzzel]
-input_path = '~/.config/matugen/fuzzel.ini'
-output_path = '~/.config/fuzzel/colors.ini'
