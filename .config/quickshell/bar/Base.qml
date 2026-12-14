@@ -27,7 +27,7 @@ Item {
       Text {
         anchors.centerIn: parent
         text: "\uf0f3"
-        color: "white"
+        color: "#140e1e"
       }
     }
 
@@ -38,7 +38,7 @@ Item {
       Text {
         anchors.centerIn: parent
         text: Qt.formatDateTime(clock.date, "hh:mm")
-        color: "white"
+        color: "#140e1e"
       }
     }
 
@@ -50,7 +50,7 @@ Item {
       Text {
         anchors.centerIn: parent
         text: "\uf014"
-        color: "white"
+        color: "#140e1e"
       }
     }
   }

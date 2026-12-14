@@ -40,6 +40,6 @@ Item {
   Text {
     anchors.centerIn: parent
     text: "Workspace " + activeWorkspace
-    color: "white"
+    color: "#140e1e"
   }
 }

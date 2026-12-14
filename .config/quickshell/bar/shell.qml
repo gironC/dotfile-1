@@ -12,7 +12,8 @@ ShellRoot {
   property var modules: [
     { name: "base", x: 160, y: 32 },
     { name: "workspaces", x: 240, y: 32 },
-    { name: "wallpapers", x: 1040, y: 400 }
+    { name: "wallpapers", x: 600, y: 400 },
+    { name: "launcher", x: 480, y: 400 }
   ]
   
   property int clockState: 0
@@ -24,6 +25,17 @@ ShellRoot {
         currentModule = "base"
       } else {
         currentModule = "wallpapers"
+      }
+    }
+  }
+
+  GlobalShortcut {
+    name: "launcher"
+    onPressed: {
+      if (currentModule == "launcher") {
+        currentModule = "base"
+      } else {
+        currentModule = "launcher"
       }
     }
   }

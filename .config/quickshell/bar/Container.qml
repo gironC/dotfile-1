@@ -34,10 +34,11 @@ PopupWindow {
     implicitHeight: modules.find(x => x.name == currentModule).y
     y: 4
     z: 1
-    radius: 16
-    color: "white"
-    blur: 8
+    radius: 8
+    color: "#140e1e"
+    blur: 0
     spread: 0
+    offset: Qt.vector2d(4, 4)
 
     Behavior on implicitWidth {
       NumberAnimation {
@@ -63,8 +64,11 @@ PopupWindow {
     implicitHeight: modules.find(x => x.name == currentModule).y
     y: 4
     z: 2
-    radius: 16
-    color: "#140e1e"
+    radius: 8
+    border.width: 2
+    border.color: "#140e1e"
+    color: "#ffffff"
+    clip: true
 
     Behavior on implicitWidth {
       NumberAnimation {
@@ -93,6 +97,11 @@ PopupWindow {
     }
 
     Wallpaper {
+      currentModule: root.currentModule
+      modules: root.modules
+    }
+
+    Launcher {
       currentModule: root.currentModule
       modules: root.modules
     }

@@ -3,8 +3,8 @@ local terminal = "kitty"
 local menu = "fuzzel"
 
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + W", hl.dsp.global("quickshell:wallpaper"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.global("quickshell:launcher"))
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

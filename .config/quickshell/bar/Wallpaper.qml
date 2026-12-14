@@ -8,13 +8,8 @@ import Qt.labs.folderlistmodel
 // 640 x 360
 
 Item {
-  id: compWallpaper
-
   required property string currentModule
   required property var modules
-
-  property int ant: 0
-  property int sig: 0
 
   anchors.fill: parent
   visible: currentModule == "wallpapers"
@@ -82,16 +77,23 @@ Item {
 
   Rectangle {
     x: 20
-    anchors.verticalCenter: parent.verticalCenter
+    y: 20
     width: 160
     height: 90
     color: "#ffffff"
-    radius: 16
+    clip: true
 
     Image {
       anchors.fill: parent
       fillMode: Image.PreserveAspectCrop
       source: listImgs.get(getFilePos() > 0 ? getFilePos() - 1 : listImgs.count - 1, "filePath") || ""
+    }
+    
+    Rectangle {
+      anchors.fill: parent
+      color: "transparent"
+      border.width: 2
+      border.color: "#140e1e"
     }
 
     MouseArea {
@@ -113,26 +115,46 @@ Item {
     }
   }
 
-  Image {
+  Rectangle {
+    x: 200
+    y: 20
     z: 2
-    anchors.centerIn: parent
-    width: 640
+    width: 380
     height: 360
-    source: lastWallpaper.text()
+    color: "#ffffff"
+
+    Image {
+      anchors.fill: parent
+      source: lastWallpaper.text()
+      fillMode: Image.PreserveAspectCrop
+    }
+    
+    Rectangle {
+      anchors.fill: parent
+      color: "transparent"
+      border.width: 2
+      border.color: "#140e1e"
+    }
   }
 
   Rectangle {
-    x: parent.width - 180
-    anchors.verticalCenter: parent.verticalCenter
+    x: 20
+    y: 130
     width: 160
-    height: 90
+    height: 250
     color: "#ffffff"
-    radius: 16
 
     Image {
       anchors.fill: parent
       fillMode: Image.PreserveAspectCrop
       source: listImgs.get(getFilePos() < listImgs.count - 1 ? getFilePos() + 1 : 0, "filePath") || ""
+    }
+
+    Rectangle {
+      anchors.fill: parent
+      color: "transparent"
+      border.width: 2
+      border.color: "#140e1e"
     }
 
     MouseArea {
