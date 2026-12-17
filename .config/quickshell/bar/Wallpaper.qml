@@ -10,6 +10,9 @@ import Qt.labs.folderlistmodel
 Item {
   required property string currentModule
   required property var modules
+  required property var players
+  required property var activePlayer
+  required property var playerIsActive
 
   anchors.fill: parent
   visible: currentModule == "wallpapers"
@@ -29,7 +32,6 @@ Item {
 
     onLoaded: () => {
       if (text().trim() == "") {
-        console.log("no hay un wallpaper definido")
         lastWallpaper.setText(Quickshell.env("HOME") + "/Pictures/wallpapers/anime-coffee-girl.jpg")
         setWp.running = false
         setWp.command = ["swaybg","-i", Quickshell.env("HOME") + "/Pictures/wallpapers/anime-coffee-girl.jpg", "-m", "fill"]
@@ -71,12 +73,6 @@ Item {
     showDirs: false
     showFiles: true
     caseSensitive: false
-
-    onStatusChanged: {
-      if (status == FolderListModel.Ready) {
-        console.log("redi")
-      }
-    }
   }
 
   Rectangle {

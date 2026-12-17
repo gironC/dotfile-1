@@ -6,10 +6,14 @@ import QtQuick.Layouts
 
 PopupWindow {
   id: container
+
   required property var panel
   required property string activeWorkspace
   required property string currentModule
   required property var modules
+  required property var players
+  required property var activePlayer
+  required property var playerIsActive
 
   visible: false
   implicitWidth: 1200
@@ -23,7 +27,7 @@ PopupWindow {
     windows: [container]
     active: currentModule == "launcher" || currentModule == "wallpapers" || currentModule == "power"
     onCleared: {
-      root.currentModule = "base"
+      playerIsActive ? root.currentModule = "player" : root.currentModule = "base"
     }
   }
 
@@ -99,26 +103,41 @@ PopupWindow {
       activeWorkspace: root.activeWorkspace
       currentModule: root.currentModule
       modules: root.modules
+      players: root.players
+      activePlayer: root.activePlayer
+      playerIsActive: root.playerIsActive
     }
 
     Workspaces {
       currentModule: root.currentModule
       modules: root.modules
+      players: root.players
+      activePlayer: root.activePlayer
+      playerIsActive: root.playerIsActive
     }
 
     Wallpaper {
       currentModule: root.currentModule
       modules: root.modules
+      players: root.players
+      activePlayer: root.activePlayer
+      playerIsActive: root.playerIsActive
     }
 
     Launcher {
       currentModule: root.currentModule
       modules: root.modules
+      players: root.players
+      activePlayer: root.activePlayer
+      playerIsActive: root.playerIsActive
     }
 
     Power {
       currentModule: root.currentModule
       modules: root.modules
+      players: root.players
+      activePlayer: root.activePlayer
+      playerIsActive: root.playerIsActive
     }
   }
 }

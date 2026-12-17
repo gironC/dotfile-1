@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Services.Mpris
 import QtQuick
 import QtQuick.Layouts
 
@@ -15,11 +16,20 @@ ShellRoot {
     { name: "workspaces", x: 240, y: 32 },
     { name: "wallpapers", x: 600, y: 400 },
     { name: "launcher", x: 480, y: 400 },
-    { name: "power", x: 420, y: 120 }
+    { name: "power", x: 420, y: 120 },
+    { name: "player", x: 600, y: 40 }
   ]
-  
-  property int clockState: 0
 
+  readonly property var players: Mpris.players.values
+  readonly property var activePlayer: {
+    let act = players.find(x => x.isPlaying)
+    act ? root.currentModule = "player" : root.currentModule = "base"
+    return act
+  }
+  readonly property bool playerIsActive: {
+    return players.some(x => x.isPlaying)
+  }
+  
   GlobalShortcut {
     name: "wallpaper"
     onPressed: {
@@ -46,6 +56,10 @@ ShellRoot {
     id: lock
   }
 
+  Visualizer {
+    id: visualizer
+  }
+
   PanelWindow {
     id: panel
 
@@ -61,5 +75,8 @@ ShellRoot {
     activeWorkspace: root.activeWorkspace
     currentModule: root.currentModule
     modules: root.modules
+    players: root.players
+    activePlayer: root.activePlayer
+    playerIsActive: root.playerIsActive
   }
 }

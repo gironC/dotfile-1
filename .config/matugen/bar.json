@@ -1,5 +1,6 @@
 {
   "text": "{{colors.on_primary.default.hex}}",
+  "secondaryText": "{{colors.primary_container.default.hex}}",
   "borders": "{{colors.on_primary.default.hex}}",
   "shadow": "{{colors.on_primary.default.hex}}",
   "background": "{{colors.on_background.default.hex}}"

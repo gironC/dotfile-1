@@ -5,12 +5,15 @@ import QtQuick
 Item {
   required property string currentModule
   required property var modules
+  required property var players
+  required property var activePlayer
+  required property var playerIsActive
 
   anchors.fill: parent
   visible: currentModule == "power"
   focus: true
 
-  Keys.onEscapePressed: root.currentModule = "base"
+  Keys.onEscapePressed: playerIsActive ? root.currentModule = "player" : root.currentModule = "base"
 
   Process {
     id: cmdOff
@@ -97,7 +100,6 @@ Item {
     MouseArea {
       anchors.fill: parent
       onClicked: {
-        console.log('xd')
         lock.locked = true
       }
     }
@@ -123,7 +125,6 @@ Item {
     MouseArea {
       anchors.fill: parent
       onClicked: {
-        console.log('xd')
         cmdLogoff.running = true
       }
     }

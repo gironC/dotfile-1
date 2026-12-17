@@ -8,6 +8,9 @@ Item {
   required property string activeWorkspace
   required property string currentModule
   required property var modules
+  required property var players
+  required property var activePlayer
+  required property var playerIsActive
 
   anchors.fill: parent
   visible: currentModule == "workspaces"
@@ -18,7 +21,7 @@ Item {
     repeat: false
     onTriggered: () => {
       if (currentModule == "workspaces") {
-        root.currentModule = "base"
+        playerIsActive ? root.currentModule = "player" : root.currentModule = "base"
       }
     }
   }

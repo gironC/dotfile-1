@@ -13,6 +13,9 @@ Item {
 
   required property string currentModule
   required property var modules
+  required property var players
+  required property var activePlayer
+  required property var playerIsActive
 
   property string filter: ""
 
@@ -28,12 +31,12 @@ Item {
     }
   }
 
-  Keys.onEscapePressed: root.currentModule = "base"
+  Keys.onEscapePressed: launcher.playerIsActive ? root.currentModule = "player" : root.currentModule = "base"
 
   Keys.onReturnPressed: {
     if(list.currentIndex >= 0) {
       list.currentItem.modelData.execute()
-      root.currentModule = "base"
+      launcher.playerIsActive ? root.currentModule = "player" : root.currentModule = "base"
     }
   }
 
@@ -64,7 +67,7 @@ Item {
         list.currentIndex = -1
       }
 
-      Keys.onEscapePressed: root.currentModule = "base"
+      Keys.onEscapePressed: launcher.playerIsActive ? root.currentModule = "player" : root.currentModule = "base"
     }
 
     ScriptModel {
@@ -128,7 +131,7 @@ Item {
           }
           onClicked: {
             item.modelData.execute()
-            root.currentModule = "base"
+            launcher.playerIsActive ? root.currentModule = "player" : root.currentModule = "base"
           }
         }
       }

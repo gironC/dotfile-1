@@ -1,6 +1,7 @@
 {
-  "text": "#00391b",
-  "borders": "#00391b",
-  "shadow": "#00391b",
-  "background": "#dfe4dc"
+  "text": "#561d1f",
+  "secondaryText": "#733334",
+  "borders": "#561d1f",
+  "shadow": "#561d1f",
+  "background": "#f0dedd"
 }

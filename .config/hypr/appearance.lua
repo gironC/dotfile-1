@@ -4,7 +4,7 @@ hl.config({
   general = {
     gaps_in = 16,
     gaps_out = 32,
-    border_size = 0,
+    border_size = 2,
     resize_on_border = false,
     allow_tearing = false,
     layout = "dwindle",
@@ -14,17 +14,17 @@ hl.config({
     }
   },
   decoration = {
-    rounding = 16,
+    rounding = 4,
     rounding_power = 2,
     active_opacity = 1.0,
     inactive_opacity = 1.0,
     shadow = {
       enabled = true,
-      range = 4,
+      range = 0,
       render_power = 1,
       color = colors.color_shadow,
       color_inactive = colors.color_shadow_inactive,
-      offset = { 0, 0 },
+      offset = { 8, 8 },
       sharp = false
     },
     blur = {
