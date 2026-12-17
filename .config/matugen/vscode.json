@@ -1,0 +1,28 @@
+{
+  "checksum": ":)",
+  "wallpaper": "{{ image }}",
+  "alpha": "100",
+  "special": {
+    "background": "{{ colors.on_background.default.hex }}",
+    "foreground": "{{ colors.background.default.hex }}",
+    "cursor": "{{ colors.on_primary.default.hex }}"
+  },
+  "colors": {
+    "color0": "{{ colors.on_background.default.hex }}",
+    "color1": "{{ colors.surface.default.hex | saturate: 70.0, hsl }}",
+    "color2": "{{ colors.on_secondary.default.hex | saturate: 20.0, hsl }}",
+    "color3": "{{ colors.on_tertiary.default.hex | saturate: 15.0, hsl }}",
+    "color4": "{{ colors.on_primary.default.hex }}",
+    "color5": "{{ colors.on_tertiary.default.hex }}",
+    "color6": "{{ colors.on_secondary_container.default.hex | saturate: 20.0, hsl }}",
+    "color7": "{{ colors.surface_variant.default.hex }}",
+    "color8": "{{ colors.on_surface_variant.default.hex }}",
+    "color9": "{{ colors.inverse_primary.default.hex | saturate: 15.0, hsl }}",
+    "color10": "{{ colors.on_secondary.default.hex | auto_lightness: 10.0 | saturate: 20.0, hsl }}",
+    "color11": "{{ colors.on_tertiary.default.hex | auto_lightness: 10.0 | saturate: 15.0, hsl }}",
+    "color12": "{{ colors.on_primary.default.hex | auto_lightness: 10.0 }}",
+    "color13": "{{ colors.on_tertiary.default.hex | auto_lightness: 10.0 }}",
+    "color14": "{{ colors.on_primary_container.default.hex | saturate: 10.0, hsl }}",
+    "color15": "{{ colors.background.default.hex }}"
+  }
+}

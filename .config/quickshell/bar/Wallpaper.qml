@@ -34,6 +34,10 @@ Item {
         setWp.running = false
         setWp.command = ["swaybg","-i", Quickshell.env("HOME") + "/Pictures/wallpapers/anime-coffee-girl.jpg", "-m", "fill"]
         setWp.running = true
+      } else {
+        setWp.running = false
+        setWp.command = ["swaybg","-i", lastWallpaper.text(), "-m", "fill"]
+        setWp.running = true
       }
     }
     onLoadFailed: () => {

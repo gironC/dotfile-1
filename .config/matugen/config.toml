@@ -8,6 +8,14 @@ output_path = '~/.config/kitty/colors.conf'
 input_path = '~/.config/matugen/hyprland.lua'
 output_path = '~/.config/hypr/colors.lua'
 
-[templates.waypaper]
-input_path = '~/.config/matugen/waypaper.css'
-output_path = '~/.config/waypaper/style.css'
+[templates.bar]
+input_path = '~/.config/matugen/bar.json'
+output_path = '~/.config/quickshell/bar/colors.json'
+
+[templates.vscode-raw]
+input_path = '~/.config/matugen/vscode'
+output_path = '~/.cache/matugen/vscode-colors'
+
+[templates.vscode-json]
+input_path = '~/.config/matugen/vscode.json'
+output_path = '~/.cache/matugen/vscode-colors.json'

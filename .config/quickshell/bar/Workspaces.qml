@@ -5,10 +5,9 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 Item {
+  required property string activeWorkspace
   required property string currentModule
   required property var modules
-
-  property string activeWorkspace: "1"
 
   anchors.fill: parent
   visible: currentModule == "workspaces"
@@ -30,7 +29,7 @@ Item {
     function onRawEvent(e) {
       if (e.name == "workspacev2" || e.name == "focusedmonv2") {
         const args = e.parse(2)
-        activeWorkspace = args[1]
+        root.activeWorkspace = args[1]
         root.currentModule = "workspaces"
         showing.restart()
       }
@@ -39,7 +38,7 @@ Item {
 
   Text {
     anchors.centerIn: parent
-    text: "Workspace " + activeWorkspace
+    text: "Workspace " + root.activeWorkspace
     color: "#140e1e"
   }
 }

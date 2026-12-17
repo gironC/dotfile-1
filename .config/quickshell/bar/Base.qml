@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 Item {
+  required property string activeWorkspace
   required property var modules
   required property string currentModule
   
@@ -14,43 +15,50 @@ Item {
     id: clock
     precision: SystemClock.Minutes
   }
-  
-  RowLayout {
-    anchors.fill: parent
-    spacing: 4
 
-    Rectangle {
-      Layout.preferredWidth: 40
-      Layout.preferredHeight: 32
-      color: "transparent"
+  Rectangle {
+    implicitWidth: 40
+    implicitHeight: 32
+    color: "transparent"
 
-      Text {
-        anchors.centerIn: parent
-        text: "\uf0f3"
-        color: "#140e1e"
-      }
+    Text {
+      anchors.centerIn: parent
+      text: activeWorkspace
+      font.pointSize: 10
+      color: Colors.text
+    }
+  }
+
+  Rectangle {
+    anchors.centerIn: parent
+    implicitWidth: 80
+    implicitHeight: 32
+    color: "transparent"
+    Text {
+      font.weight: 700
+      anchors.centerIn: parent
+      text: Qt.formatDateTime(clock.date, "hh:mm")
+      color: Colors.text
+    }
+  }
+
+  Rectangle {
+    x: 120
+    implicitWidth: 40
+    implicitHeight: 32
+    color: "transparent"
+
+    Text {
+      anchors.centerIn: parent
+      text: "\uf011"
+      font.pointSize: 12
+      color: Colors.text
     }
 
-    Rectangle {
-      Layout.fillWidth: true
-      Layout.preferredHeight: 32
-      color: "transparent"
-      Text {
-        anchors.centerIn: parent
-        text: Qt.formatDateTime(clock.date, "hh:mm")
-        color: "#140e1e"
-      }
-    }
-
-    Rectangle {
-      Layout.preferredWidth: 40
-      Layout.preferredHeight: 32
-      color: "transparent"
-
-      Text {
-        anchors.centerIn: parent
-        text: "\uf014"
-        color: "#140e1e"
+    MouseArea {
+      anchors.fill: parent
+      onClicked: {
+        root.currentModule = "power"
       }
     }
   }

@@ -7,6 +7,7 @@ import QtQuick.Layouts
 PopupWindow {
   id: container
   required property var panel
+  required property string activeWorkspace
   required property string currentModule
   required property var modules
 
@@ -17,6 +18,14 @@ PopupWindow {
   anchor.rect.x: (panel.width / 2) - (width / 2)
   anchor.rect.y: 18
   color: "transparent"
+
+  HyprlandFocusGrab {
+    windows: [container]
+    active: currentModule == "launcher" || currentModule == "wallpapers" || currentModule == "power"
+    onCleared: {
+      root.currentModule = "base"
+    }
+  }
 
   mask: Region {
     item: body
@@ -35,7 +44,7 @@ PopupWindow {
     y: 4
     z: 1
     radius: 8
-    color: "#140e1e"
+    color: Colors.shadow
     blur: 0
     spread: 0
     offset: Qt.vector2d(4, 4)
@@ -66,8 +75,8 @@ PopupWindow {
     z: 2
     radius: 8
     border.width: 2
-    border.color: "#140e1e"
-    color: "#ffffff"
+    border.color: Colors.borders
+    color: Colors.background
     clip: true
 
     Behavior on implicitWidth {
@@ -87,6 +96,7 @@ PopupWindow {
     // LISTADO DE MODULOS
 
     Base {
+      activeWorkspace: root.activeWorkspace
       currentModule: root.currentModule
       modules: root.modules
     }
@@ -102,6 +112,11 @@ PopupWindow {
     }
 
     Launcher {
+      currentModule: root.currentModule
+      modules: root.modules
+    }
+
+    Power {
       currentModule: root.currentModule
       modules: root.modules
     }

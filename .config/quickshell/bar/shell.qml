@@ -8,12 +8,14 @@ import QtQuick.Layouts
 ShellRoot {
   id: root
 
+  property string activeWorkspace: "1"
   property string currentModule: "base"
   property var modules: [
     { name: "base", x: 160, y: 32 },
     { name: "workspaces", x: 240, y: 32 },
     { name: "wallpapers", x: 600, y: 400 },
-    { name: "launcher", x: 480, y: 400 }
+    { name: "launcher", x: 480, y: 400 },
+    { name: "power", x: 420, y: 120 }
   ]
   
   property int clockState: 0
@@ -40,6 +42,10 @@ ShellRoot {
     }
   }
 
+  LockScreen {
+    id: lock
+  }
+
   PanelWindow {
     id: panel
 
@@ -52,6 +58,7 @@ ShellRoot {
 
   Container {
     panel: panel
+    activeWorkspace: root.activeWorkspace
     currentModule: root.currentModule
     modules: root.modules
   }

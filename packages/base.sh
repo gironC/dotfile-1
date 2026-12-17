@@ -18,10 +18,6 @@ PACKAGES=(
 
   pipewire
   pipewire-pulse
-  pipewire-alsa
-  wireplumber
-
-  xdg-desktop-portal
   xdg-desktop-portal-hyprland
   xdg-desktop-portal-gtk
   qt5-wayland
@@ -33,8 +29,7 @@ PACKAGES=(
   udisks2
   gvfs
   noto-fonts
-  otf-font-awesome
-  ttf-font-awesome
+  ttf-jetbrains-mono-nerd
   fcitx5-im fcitx5-mozc
 
   thunar
