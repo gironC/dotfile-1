@@ -16,6 +16,10 @@ Item {
   anchors.fill: parent
   visible: currentModule == "base" || currentModule == "player"
 
+  Component.onCompleted: {
+    console.log(visualizer.barLevels)
+  }
+
   SystemClock {
     id: clock
     precision: SystemClock.Minutes
@@ -124,8 +128,8 @@ Item {
         }
 
         Rectangle {
-          Layout.preferredWidth: 72
-          Layout.preferredHeight: 32
+          Layout.preferredWidth: 84
+          Layout.preferredHeight: 24
           border.width: 2
           border.color: Colors.borders
           radius: 4
@@ -137,16 +141,16 @@ Item {
             spacing: 4
 
             Repeater {
-              model: Visualizer.barLevels
+              model: visualizer.barLevels
 
               Item {
                 width: 8
                 height: parent.height
 
                 Rectangle {
-                  anchors.bottom: parent.bottom
+                  anchors.centerIn: parent
                   width: parent.width
-                  height: Math.max(width, parent.height * modelData)
+                  height: Math.max(1, parent.height * modelData)
                   color: Colors.borders
 
                   Behavior on height {

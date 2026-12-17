@@ -5,7 +5,7 @@ import QtQuick
 Item {
   id: visualizer
 
-  property int barCount: 5
+  property int barCount: 6
 
   property var barLevels: {
      let init = []
@@ -15,20 +15,16 @@ Item {
      return init
   }
 
-  onBarLevelsChanged: {
-    console.log(barLevels)
-  }
-
   readonly property string cavaConfig: [
     "[general]",
     "bars = " + visualizer.barCount,
-    "framerate = 8",
+    "framerate = 30",
     "[output]",
     "method = raw",
     "raw_target = /dev/stdout",
     "data_format = ascii",
     "ascii_max_range = 1000",
-    "bar_delimeter = 59"
+    "bar_delimiter = 59"
   ].join("\\n")
 
   Process {
@@ -50,6 +46,10 @@ Item {
         }
         visualizer.barLevels = nextLevels
       }
+    }
+
+    stderr: SplitParser {
+      onRead: data => console.log("error", data)
     }
   }
 }
