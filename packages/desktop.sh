@@ -4,7 +4,6 @@ set -euo pipefail
 PACKAGES=(
   hyprlock
   hypridle
-  hyprpaper
   swaybg
 
   mako
@@ -17,6 +16,8 @@ PACKAGES=(
 
   matugen
   quickshell
+  rclone
+  fuse3
 )
 
 sudo pacman -S --needed "${PACKAGES[@]}"
